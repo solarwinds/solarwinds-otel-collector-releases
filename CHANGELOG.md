@@ -2,6 +2,13 @@
 
 ## vNext
 
+## v0.165.1
+- Consumes public solarwinds-otel-collector-contrib v0.165.1 dependencies - [full changelog](https://github.com/solarwinds/solarwinds-otel-collector-contrib/blob/main/CHANGELOG.md#v01651)
+- Consumes private solarwinds-otel-collector-contrib v0.165.1 changes:
+  - Adds firewall support for Cisco ASA, Palo Alto, Fortigate and Firepower to `jobengineextension` and `jobengineprocessor`:
+  discovery and polling of tunnels, remote access sessions and connection statistics with traffic rates in bits per second,
+  and assignment of an encrypted Palo Alto or Cisco ASA CLI credential through `AssignPollingCredentialActionRequest`.
+
 ## v0.165.0
 - Consumes public solarwinds-otel-collector-contrib v0.165.0 dependencies - [full changelog](https://github.com/solarwinds/solarwinds-otel-collector-contrib/blob/main/CHANGELOG.md#v01650)
 - Consumes private solarwinds-otel-collector-contrib v0.165.0 changes:
