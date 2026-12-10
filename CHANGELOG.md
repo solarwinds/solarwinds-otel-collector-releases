@@ -2,6 +2,11 @@
 
 ## vNext
 
+## v0.165.2
+- Consumes public solarwinds-otel-collector-contrib v0.165.2 dependencies - [full changelog](https://github.com/solarwinds/solarwinds-otel-collector-contrib/blob/main/CHANGELOG.md#v01652)
+- Consumes private solarwinds-otel-collector-contrib v0.165.2 changes:
+  - No changes
+
 ## v0.165.1
 - Consumes public solarwinds-otel-collector-contrib v0.165.1 dependencies - [full changelog](https://github.com/solarwinds/solarwinds-otel-collector-contrib/blob/main/CHANGELOG.md#v01651)
 - Consumes private solarwinds-otel-collector-contrib v0.165.1 changes:
