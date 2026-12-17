@@ -6,6 +6,8 @@ This directory contains an example configuration for monitoring NVIDIA GPUs thro
 
 The collector scrapes the DCGM Exporter Prometheus endpoint and converts the `DCGM_FI_*` metrics to `nvidia.gpu.*` metrics with OpenTelemetry-style names, units and attributes.
 
+Both the legacy field names (DCGM Exporter `4.8.x` and earlier, for example `DCGM_FI_DEV_GPU_UTIL` in %) and the names used by default since DCGM Exporter `4.9.0` (for example `DCGM_FI_DEV_GPU_UTIL_RATIO` as a 0-1 ratio) are supported. They produce the same `nvidia.gpu.*` metric with the same unit and scale.
+
 ## Prerequisites
 
 #### 1. Install the NVIDIA driver and verify it works.

@@ -44,7 +44,7 @@ processors:
       # Runs first, while source names and labels are still original.
       - context: datapoint
         statements:
-          - set(value_double, Double(value_int)) where IsMatch(metric.name, "^(DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION|DCGM_FI_DEV_FAN_SPEED|DCGM_FI_DEV_GPU_UTIL|DCGM_FI_DEV_MEM_COPY_UTIL|DCGM_FI_DEV_ENC_UTIL|DCGM_FI_DEV_DEC_UTIL|DCGM_FI_DEV_POWER_VIOLATION|DCGM_FI_DEV_THERMAL_VIOLATION|DCGM_FI_DEV_SYNC_BOOST_VIOLATION|DCGM_FI_DEV_BOARD_LIMIT_VIOLATION|DCGM_FI_DEV_LOW_UTIL_VIOLATION|DCGM_FI_DEV_RELIABILITY_VIOLATION)$") and value_int != 0
+          - set(value_double, Double(value_int)) where IsMatch(metric.name, "^(DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION|DCGM_FI_DEV_FAN_SPEED|DCGM_FI_DEV_GPU_UTIL|DCGM_FI_DEV_MEM_COPY_UTIL|DCGM_FI_DEV_ENC_UTIL|DCGM_FI_DEV_DEC_UTIL|DCGM_FI_DEV_POWER_VIOLATION|DCGM_FI_DEV_THERMAL_VIOLATION|DCGM_FI_DEV_SYNC_BOOST_VIOLATION|DCGM_FI_DEV_BOARD_LIMIT_VIOLATION|DCGM_FI_DEV_LOW_UTIL_VIOLATION|DCGM_FI_DEV_RELIABILITY_VIOLATION|DCGM_FI_DEV_SM_CLOCK_HERTZ|DCGM_FI_DEV_MEMORY_CLOCK_HERTZ)$") and value_int != 0
           - set(attributes["nvidia.gpu.index"], attributes["gpu"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["gpu"] != nil and attributes["nvidia.gpu.index"] == nil
           - delete_key(attributes, "gpu") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
           - set(attributes["nvidia.gpu.uuid"], attributes["UUID"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["UUID"] != nil and attributes["nvidia.gpu.uuid"] == nil
@@ -71,30 +71,50 @@ processors:
           - delete_key(attributes, "nvswitch") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
           - set(attributes["nvidia.gpu.driver.version"], attributes["DCGM_FI_DRIVER_VERSION"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_DRIVER_VERSION"] != nil and attributes["nvidia.gpu.driver.version"] == nil
           - delete_key(attributes, "DCGM_FI_DRIVER_VERSION") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
+          - set(attributes["nvidia.gpu.driver.version"], attributes["DCGM_FI_SYSTEM_DRIVER_VERSION"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_SYSTEM_DRIVER_VERSION"] != nil and attributes["nvidia.gpu.driver.version"] == nil
+          - delete_key(attributes, "DCGM_FI_SYSTEM_DRIVER_VERSION") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
           - set(attributes["nvidia.gpu.nvml.version"], attributes["DCGM_FI_NVML_VERSION"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_NVML_VERSION"] != nil and attributes["nvidia.gpu.nvml.version"] == nil
           - delete_key(attributes, "DCGM_FI_NVML_VERSION") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
+          - set(attributes["nvidia.gpu.nvml.version"], attributes["DCGM_FI_SYSTEM_NVML_VERSION"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_SYSTEM_NVML_VERSION"] != nil and attributes["nvidia.gpu.nvml.version"] == nil
+          - delete_key(attributes, "DCGM_FI_SYSTEM_NVML_VERSION") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
           - set(attributes["nvidia.gpu.brand"], attributes["DCGM_FI_DEV_BRAND"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_DEV_BRAND"] != nil and attributes["nvidia.gpu.brand"] == nil
           - delete_key(attributes, "DCGM_FI_DEV_BRAND") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
+          - set(attributes["nvidia.gpu.brand"], attributes["DCGM_FI_DEV_GPU_BRAND"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_DEV_GPU_BRAND"] != nil and attributes["nvidia.gpu.brand"] == nil
+          - delete_key(attributes, "DCGM_FI_DEV_GPU_BRAND") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
           - set(attributes["nvidia.gpu.serial"], attributes["DCGM_FI_DEV_SERIAL"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_DEV_SERIAL"] != nil and attributes["nvidia.gpu.serial"] == nil
           - delete_key(attributes, "DCGM_FI_DEV_SERIAL") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
+          - set(attributes["nvidia.gpu.serial"], attributes["DCGM_FI_DEV_BOARD_SERIAL"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_DEV_BOARD_SERIAL"] != nil and attributes["nvidia.gpu.serial"] == nil
+          - delete_key(attributes, "DCGM_FI_DEV_BOARD_SERIAL") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
           - set(attributes["nvidia.gpu.inforom.oem.version"], attributes["DCGM_FI_DEV_OEM_INFOROM_VER"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_DEV_OEM_INFOROM_VER"] != nil and attributes["nvidia.gpu.inforom.oem.version"] == nil
           - delete_key(attributes, "DCGM_FI_DEV_OEM_INFOROM_VER") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
+          - set(attributes["nvidia.gpu.inforom.oem.version"], attributes["DCGM_FI_DEV_INFOROM_OEM_VERSION"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_DEV_INFOROM_OEM_VERSION"] != nil and attributes["nvidia.gpu.inforom.oem.version"] == nil
+          - delete_key(attributes, "DCGM_FI_DEV_INFOROM_OEM_VERSION") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
           - set(attributes["nvidia.gpu.inforom.ecc.version"], attributes["DCGM_FI_DEV_ECC_INFOROM_VER"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_DEV_ECC_INFOROM_VER"] != nil and attributes["nvidia.gpu.inforom.ecc.version"] == nil
           - delete_key(attributes, "DCGM_FI_DEV_ECC_INFOROM_VER") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
+          - set(attributes["nvidia.gpu.inforom.ecc.version"], attributes["DCGM_FI_DEV_INFOROM_ECC_VERSION"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_DEV_INFOROM_ECC_VERSION"] != nil and attributes["nvidia.gpu.inforom.ecc.version"] == nil
+          - delete_key(attributes, "DCGM_FI_DEV_INFOROM_ECC_VERSION") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
           - set(attributes["nvidia.gpu.inforom.power.version"], attributes["DCGM_FI_DEV_POWER_INFOROM_VER"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_DEV_POWER_INFOROM_VER"] != nil and attributes["nvidia.gpu.inforom.power.version"] == nil
           - delete_key(attributes, "DCGM_FI_DEV_POWER_INFOROM_VER") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
+          - set(attributes["nvidia.gpu.inforom.power.version"], attributes["DCGM_FI_DEV_INFOROM_POWER_VERSION"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_DEV_INFOROM_POWER_VERSION"] != nil and attributes["nvidia.gpu.inforom.power.version"] == nil
+          - delete_key(attributes, "DCGM_FI_DEV_INFOROM_POWER_VERSION") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
           - set(attributes["nvidia.gpu.inforom.image.version"], attributes["DCGM_FI_DEV_INFOROM_IMAGE_VER"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_DEV_INFOROM_IMAGE_VER"] != nil and attributes["nvidia.gpu.inforom.image.version"] == nil
           - delete_key(attributes, "DCGM_FI_DEV_INFOROM_IMAGE_VER") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
+          - set(attributes["nvidia.gpu.inforom.image.version"], attributes["DCGM_FI_DEV_INFOROM_IMAGE_VERSION"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_DEV_INFOROM_IMAGE_VERSION"] != nil and attributes["nvidia.gpu.inforom.image.version"] == nil
+          - delete_key(attributes, "DCGM_FI_DEV_INFOROM_IMAGE_VERSION") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
           - set(attributes["nvidia.gpu.vbios.version"], attributes["DCGM_FI_DEV_VBIOS_VERSION"]) where IsMatch(metric.name, "^DCGM_(FI|EXP)_") and attributes["DCGM_FI_DEV_VBIOS_VERSION"] != nil and attributes["nvidia.gpu.vbios.version"] == nil
           - delete_key(attributes, "DCGM_FI_DEV_VBIOS_VERSION") where IsMatch(metric.name, "^DCGM_(FI|EXP)_")
       - context: metric
         statements:
           - set(unit, "MHz") where name == "DCGM_FI_DEV_SM_CLOCK"
           - set(name, "nvidia.gpu.clock.sm") where name == "DCGM_FI_DEV_SM_CLOCK"
+          - scale_metric(0.000001, "MHz") where name == "DCGM_FI_DEV_SM_CLOCK_HERTZ"
+          - set(name, "nvidia.gpu.clock.sm") where name == "DCGM_FI_DEV_SM_CLOCK_HERTZ"
           - set(unit, "MHz") where name == "DCGM_FI_DEV_MEM_CLOCK"
           - set(name, "nvidia.gpu.clock.memory") where name == "DCGM_FI_DEV_MEM_CLOCK"
-          - set(unit, "Cel") where name == "DCGM_FI_DEV_MEMORY_TEMP"
-          - set(name, "nvidia.gpu.memory.temperature") where name == "DCGM_FI_DEV_MEMORY_TEMP"
+          - scale_metric(0.000001, "MHz") where name == "DCGM_FI_DEV_MEMORY_CLOCK_HERTZ"
+          - set(name, "nvidia.gpu.clock.memory") where name == "DCGM_FI_DEV_MEMORY_CLOCK_HERTZ"
+          - set(unit, "Cel") where IsMatch(name, "^(DCGM_FI_DEV_MEMORY_TEMP|DCGM_FI_DEV_MEMORY_TEMP_CELSIUS)$")
+          - set(name, "nvidia.gpu.memory.temperature") where IsMatch(name, "^(DCGM_FI_DEV_MEMORY_TEMP|DCGM_FI_DEV_MEMORY_TEMP_CELSIUS)$")
           - set(unit, "Cel") where IsMatch(name, "^(DCGM_FI_DEV_GPU_TEMP|DCGM_FI_DEV_GPU_TEMP_CELSIUS)$")
           - set(name, "nvidia.gpu.temperature") where IsMatch(name, "^(DCGM_FI_DEV_GPU_TEMP|DCGM_FI_DEV_GPU_TEMP_CELSIUS)$")
           - set(unit, "W") where IsMatch(name, "^(DCGM_FI_DEV_POWER_USAGE|DCGM_FI_DEV_BOARD_POWER_WATTS)$")
@@ -105,6 +125,8 @@ processors:
           - set(name, "nvidia.gpu.power.limit.enforced") where name == "DCGM_FI_DEV_BOARD_POWER_LIMIT_ENFORCED_WATTS"
           - scale_metric(0.001, "J") where name == "DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION"
           - set(name, "nvidia.gpu.energy.consumption") where name == "DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION"
+          - set(unit, "J") where name == "DCGM_FI_DEV_GPU_ENERGY_JOULES_TOTAL"
+          - set(name, "nvidia.gpu.energy.consumption") where name == "DCGM_FI_DEV_GPU_ENERGY_JOULES_TOTAL"
           - set(unit, "1") where name == "DCGM_FI_DEV_MIG_MODE"
           - set(name, "nvidia.gpu.mig.mode") where name == "DCGM_FI_DEV_MIG_MODE"
           - set(unit, "1") where name == "DCGM_FI_DEV_GPU_PSTATE"
@@ -115,16 +137,26 @@ processors:
           - set(name, "nvidia.gpu.ecc.mode.pending") where name == "DCGM_FI_DEV_ECC_PENDING"
           - scale_metric(0.01, "1") where name == "DCGM_FI_DEV_FAN_SPEED"
           - set(name, "nvidia.gpu.fan.speed") where name == "DCGM_FI_DEV_FAN_SPEED"
+          - set(unit, "1") where name == "DCGM_FI_DEV_FAN_SPEED_RATIO"
+          - set(name, "nvidia.gpu.fan.speed") where name == "DCGM_FI_DEV_FAN_SPEED_RATIO"
           - scale_metric(0.01, "1") where name == "DCGM_FI_DEV_GPU_UTIL"
           - set(name, "nvidia.gpu.utilization") where name == "DCGM_FI_DEV_GPU_UTIL"
+          - set(unit, "1") where name == "DCGM_FI_DEV_GPU_UTIL_RATIO"
+          - set(name, "nvidia.gpu.utilization") where name == "DCGM_FI_DEV_GPU_UTIL_RATIO"
           - scale_metric(0.01, "1") where name == "DCGM_FI_DEV_MEM_COPY_UTIL"
           - set(name, "nvidia.gpu.memory.utilization") where name == "DCGM_FI_DEV_MEM_COPY_UTIL"
+          - set(unit, "1") where name == "DCGM_FI_DEV_MEMORY_UTIL_RATIO"
+          - set(name, "nvidia.gpu.memory.utilization") where name == "DCGM_FI_DEV_MEMORY_UTIL_RATIO"
           - scale_metric(0.01, "1") where name == "DCGM_FI_DEV_ENC_UTIL"
           - set(name, "nvidia.gpu.encoder.utilization") where name == "DCGM_FI_DEV_ENC_UTIL"
+          - set(unit, "1") where name == "DCGM_FI_DEV_ENC_UTIL_RATIO"
+          - set(name, "nvidia.gpu.encoder.utilization") where name == "DCGM_FI_DEV_ENC_UTIL_RATIO"
           - scale_metric(0.01, "1") where name == "DCGM_FI_DEV_DEC_UTIL"
           - set(name, "nvidia.gpu.decoder.utilization") where name == "DCGM_FI_DEV_DEC_UTIL"
-          - set(unit, "{retries}") where name == "DCGM_FI_DEV_PCIE_REPLAY_COUNTER"
-          - set(name, "nvidia.gpu.pcie.replay.count") where name == "DCGM_FI_DEV_PCIE_REPLAY_COUNTER"
+          - set(unit, "1") where name == "DCGM_FI_DEV_DEC_UTIL_RATIO"
+          - set(name, "nvidia.gpu.decoder.utilization") where name == "DCGM_FI_DEV_DEC_UTIL_RATIO"
+          - set(unit, "{retries}") where IsMatch(name, "^(DCGM_FI_DEV_PCIE_REPLAY_COUNTER|DCGM_FI_DEV_PCIE_REPLAY_TOTAL)$")
+          - set(name, "nvidia.gpu.pcie.replay.count") where IsMatch(name, "^(DCGM_FI_DEV_PCIE_REPLAY_COUNTER|DCGM_FI_DEV_PCIE_REPLAY_TOTAL)$")
           - set(unit, "1") where name == "DCGM_FI_DEV_PCIE_MAX_LINK_GEN"
           - set(name, "nvidia.gpu.pcie.link.generation.max") where name == "DCGM_FI_DEV_PCIE_MAX_LINK_GEN"
           - set(unit, "{lanes}") where name == "DCGM_FI_DEV_PCIE_MAX_LINK_WIDTH"
@@ -137,30 +169,56 @@ processors:
           - set(name, "nvidia.gpu.xid.last_error") where IsMatch(name, "^(DCGM_FI_DEV_XID_ERRORS|DCGM_FI_DEV_XID_ERROR)$")
           - scale_metric(0.000000001, "s") where name == "DCGM_FI_DEV_POWER_VIOLATION"
           - set(name, "nvidia.gpu.violation.power.duration") where name == "DCGM_FI_DEV_POWER_VIOLATION"
+          - set(unit, "s") where name == "DCGM_FI_DEV_GPU_POWER_THROTTLE_SECONDS_TOTAL"
+          - set(name, "nvidia.gpu.violation.power.duration") where name == "DCGM_FI_DEV_GPU_POWER_THROTTLE_SECONDS_TOTAL"
           - scale_metric(0.000000001, "s") where name == "DCGM_FI_DEV_THERMAL_VIOLATION"
           - set(name, "nvidia.gpu.violation.thermal.duration") where name == "DCGM_FI_DEV_THERMAL_VIOLATION"
+          - set(unit, "s") where name == "DCGM_FI_DEV_GPU_THERMAL_THROTTLE_SECONDS_TOTAL"
+          - set(name, "nvidia.gpu.violation.thermal.duration") where name == "DCGM_FI_DEV_GPU_THERMAL_THROTTLE_SECONDS_TOTAL"
           - scale_metric(0.000000001, "s") where name == "DCGM_FI_DEV_SYNC_BOOST_VIOLATION"
           - set(name, "nvidia.gpu.violation.sync_boost.duration") where name == "DCGM_FI_DEV_SYNC_BOOST_VIOLATION"
+          - set(unit, "s") where name == "DCGM_FI_DEV_GPU_SYNC_BOOST_THROTTLE_SECONDS_TOTAL"
+          - set(name, "nvidia.gpu.violation.sync_boost.duration") where name == "DCGM_FI_DEV_GPU_SYNC_BOOST_THROTTLE_SECONDS_TOTAL"
           - scale_metric(0.000000001, "s") where name == "DCGM_FI_DEV_BOARD_LIMIT_VIOLATION"
           - set(name, "nvidia.gpu.violation.board_limit.duration") where name == "DCGM_FI_DEV_BOARD_LIMIT_VIOLATION"
+          - set(unit, "s") where name == "DCGM_FI_DEV_GPU_LIMIT_THROTTLE_SECONDS_TOTAL"
+          - set(name, "nvidia.gpu.violation.board_limit.duration") where name == "DCGM_FI_DEV_GPU_LIMIT_THROTTLE_SECONDS_TOTAL"
           - scale_metric(0.000000001, "s") where name == "DCGM_FI_DEV_LOW_UTIL_VIOLATION"
           - set(name, "nvidia.gpu.violation.low_utilization.duration") where name == "DCGM_FI_DEV_LOW_UTIL_VIOLATION"
+          - set(unit, "s") where name == "DCGM_FI_DEV_GPU_LOW_UTIL_THROTTLE_SECONDS_TOTAL"
+          - set(name, "nvidia.gpu.violation.low_utilization.duration") where name == "DCGM_FI_DEV_GPU_LOW_UTIL_THROTTLE_SECONDS_TOTAL"
           - scale_metric(0.000000001, "s") where name == "DCGM_FI_DEV_RELIABILITY_VIOLATION"
           - set(name, "nvidia.gpu.violation.reliability.duration") where name == "DCGM_FI_DEV_RELIABILITY_VIOLATION"
+          - set(unit, "s") where name == "DCGM_FI_DEV_GPU_RELIABILITY_THROTTLE_SECONDS_TOTAL"
+          - set(name, "nvidia.gpu.violation.reliability.duration") where name == "DCGM_FI_DEV_GPU_RELIABILITY_THROTTLE_SECONDS_TOTAL"
           - scale_metric(1048576.0, "By") where name == "DCGM_FI_DEV_FB_TOTAL"
           - set(name, "nvidia.gpu.memory.total") where name == "DCGM_FI_DEV_FB_TOTAL"
+          - set(unit, "By") where name == "DCGM_FI_DEV_FB_CAPACITY_BYTES"
+          - set(name, "nvidia.gpu.memory.total") where name == "DCGM_FI_DEV_FB_CAPACITY_BYTES"
           - scale_metric(1048576.0, "By") where name == "DCGM_FI_DEV_FB_FREE"
           - set(name, "nvidia.gpu.memory.free") where name == "DCGM_FI_DEV_FB_FREE"
+          - set(unit, "By") where name == "DCGM_FI_DEV_FB_FREE_BYTES"
+          - set(name, "nvidia.gpu.memory.free") where name == "DCGM_FI_DEV_FB_FREE_BYTES"
           - scale_metric(1048576.0, "By") where name == "DCGM_FI_DEV_FB_USED"
           - set(name, "nvidia.gpu.memory.used") where name == "DCGM_FI_DEV_FB_USED"
+          - set(unit, "By") where name == "DCGM_FI_DEV_FB_USED_BYTES"
+          - set(name, "nvidia.gpu.memory.used") where name == "DCGM_FI_DEV_FB_USED_BYTES"
           - scale_metric(1048576.0, "By") where name == "DCGM_FI_DEV_FB_RESERVED"
           - set(name, "nvidia.gpu.memory.reserved") where name == "DCGM_FI_DEV_FB_RESERVED"
+          - set(unit, "By") where name == "DCGM_FI_DEV_FB_RESERVED_BYTES"
+          - set(name, "nvidia.gpu.memory.reserved") where name == "DCGM_FI_DEV_FB_RESERVED_BYTES"
           - scale_metric(1048576.0, "By") where name == "DCGM_FI_DEV_BAR1_TOTAL"
           - set(name, "nvidia.gpu.bar1.total") where name == "DCGM_FI_DEV_BAR1_TOTAL"
+          - set(unit, "By") where name == "DCGM_FI_DEV_BAR1_CAPACITY_BYTES"
+          - set(name, "nvidia.gpu.bar1.total") where name == "DCGM_FI_DEV_BAR1_CAPACITY_BYTES"
           - scale_metric(1048576.0, "By") where name == "DCGM_FI_DEV_BAR1_FREE"
           - set(name, "nvidia.gpu.bar1.free") where name == "DCGM_FI_DEV_BAR1_FREE"
+          - set(unit, "By") where name == "DCGM_FI_DEV_BAR1_FREE_BYTES"
+          - set(name, "nvidia.gpu.bar1.free") where name == "DCGM_FI_DEV_BAR1_FREE_BYTES"
           - scale_metric(1048576.0, "By") where name == "DCGM_FI_DEV_BAR1_USED"
           - set(name, "nvidia.gpu.bar1.used") where name == "DCGM_FI_DEV_BAR1_USED"
+          - set(unit, "By") where name == "DCGM_FI_DEV_BAR1_USED_BYTES"
+          - set(name, "nvidia.gpu.bar1.used") where name == "DCGM_FI_DEV_BAR1_USED_BYTES"
           - set(unit, "{errors}") where name == "DCGM_FI_DEV_ECC_SBE_VOL_TOTAL"
           - set(name, "nvidia.gpu.ecc.errors.single_bit.volatile") where name == "DCGM_FI_DEV_ECC_SBE_VOL_TOTAL"
           - set(unit, "{errors}") where name == "DCGM_FI_DEV_ECC_DBE_VOL_TOTAL"
@@ -169,18 +227,18 @@ processors:
           - set(name, "nvidia.gpu.ecc.errors.single_bit.aggregate") where name == "DCGM_FI_DEV_ECC_SBE_AGG_TOTAL"
           - set(unit, "{errors}") where name == "DCGM_FI_DEV_ECC_DBE_AGG_TOTAL"
           - set(name, "nvidia.gpu.ecc.errors.double_bit.aggregate") where name == "DCGM_FI_DEV_ECC_DBE_AGG_TOTAL"
-          - set(unit, "{pages}") where name == "DCGM_FI_DEV_RETIRED_SBE"
-          - set(name, "nvidia.gpu.retired_pages.single_bit") where name == "DCGM_FI_DEV_RETIRED_SBE"
-          - set(unit, "{pages}") where name == "DCGM_FI_DEV_RETIRED_DBE"
-          - set(name, "nvidia.gpu.retired_pages.double_bit") where name == "DCGM_FI_DEV_RETIRED_DBE"
-          - set(unit, "1") where name == "DCGM_FI_DEV_RETIRED_PENDING"
-          - set(name, "nvidia.gpu.retired_pages.pending") where name == "DCGM_FI_DEV_RETIRED_PENDING"
-          - set(unit, "{rows}") where name == "DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS"
-          - set(name, "nvidia.gpu.remapped_rows.uncorrectable") where name == "DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS"
-          - set(unit, "{rows}") where name == "DCGM_FI_DEV_CORRECTABLE_REMAPPED_ROWS"
-          - set(name, "nvidia.gpu.remapped_rows.correctable") where name == "DCGM_FI_DEV_CORRECTABLE_REMAPPED_ROWS"
-          - set(unit, "1") where name == "DCGM_FI_DEV_ROW_REMAP_FAILURE"
-          - set(name, "nvidia.gpu.row_remap.failure") where name == "DCGM_FI_DEV_ROW_REMAP_FAILURE"
+          - set(unit, "{pages}") where IsMatch(name, "^(DCGM_FI_DEV_RETIRED_SBE|DCGM_FI_DEV_PAGE_RETIRED_SBE_TOTAL)$")
+          - set(name, "nvidia.gpu.retired_pages.single_bit") where IsMatch(name, "^(DCGM_FI_DEV_RETIRED_SBE|DCGM_FI_DEV_PAGE_RETIRED_SBE_TOTAL)$")
+          - set(unit, "{pages}") where IsMatch(name, "^(DCGM_FI_DEV_RETIRED_DBE|DCGM_FI_DEV_PAGE_RETIRED_DBE_TOTAL)$")
+          - set(name, "nvidia.gpu.retired_pages.double_bit") where IsMatch(name, "^(DCGM_FI_DEV_RETIRED_DBE|DCGM_FI_DEV_PAGE_RETIRED_DBE_TOTAL)$")
+          - set(unit, "1") where IsMatch(name, "^(DCGM_FI_DEV_RETIRED_PENDING|DCGM_FI_DEV_PAGE_RETIRED_PENDING)$")
+          - set(name, "nvidia.gpu.retired_pages.pending") where IsMatch(name, "^(DCGM_FI_DEV_RETIRED_PENDING|DCGM_FI_DEV_PAGE_RETIRED_PENDING)$")
+          - set(unit, "{rows}") where IsMatch(name, "^(DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS|DCGM_FI_DEV_ROW_REMAP_UNCORRECTABLE_TOTAL)$")
+          - set(name, "nvidia.gpu.remapped_rows.uncorrectable") where IsMatch(name, "^(DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS|DCGM_FI_DEV_ROW_REMAP_UNCORRECTABLE_TOTAL)$")
+          - set(unit, "{rows}") where IsMatch(name, "^(DCGM_FI_DEV_CORRECTABLE_REMAPPED_ROWS|DCGM_FI_DEV_ROW_REMAP_CORRECTABLE_TOTAL)$")
+          - set(name, "nvidia.gpu.remapped_rows.correctable") where IsMatch(name, "^(DCGM_FI_DEV_CORRECTABLE_REMAPPED_ROWS|DCGM_FI_DEV_ROW_REMAP_CORRECTABLE_TOTAL)$")
+          - set(unit, "1") where IsMatch(name, "^(DCGM_FI_DEV_ROW_REMAP_FAILURE|DCGM_FI_DEV_ROW_REMAP_FAILED)$")
+          - set(name, "nvidia.gpu.row_remap.failure") where IsMatch(name, "^(DCGM_FI_DEV_ROW_REMAP_FAILURE|DCGM_FI_DEV_ROW_REMAP_FAILED)$")
           - set(unit, "1") where name == "DCGM_FI_DEV_ROW_REMAP_PENDING"
           - set(name, "nvidia.gpu.row_remap.pending") where name == "DCGM_FI_DEV_ROW_REMAP_PENDING"
           - set(unit, "1") where name == "DCGM_FI_DEV_VGPU_LICENSE_STATUS"
@@ -189,18 +247,22 @@ processors:
           - set(name, "nvidia.gpu.fabric.health.mask") where name == "DCGM_FI_DEV_FABRIC_HEALTH_MASK"
           - set(unit, "1") where name == "DCGM_FI_DEV_FABRIC_HEALTH_SUMMARY"
           - set(name, "nvidia.gpu.fabric.health.summary") where name == "DCGM_FI_DEV_FABRIC_HEALTH_SUMMARY"
-          - set(unit, "{errors}") where name == "DCGM_FI_DEV_NVLINK_CRC_FLIT_ERROR_COUNT_TOTAL"
-          - set(name, "nvidia.gpu.nvlink.crc.flit.errors") where name == "DCGM_FI_DEV_NVLINK_CRC_FLIT_ERROR_COUNT_TOTAL"
-          - set(unit, "{errors}") where name == "DCGM_FI_DEV_NVLINK_CRC_DATA_ERROR_COUNT_TOTAL"
-          - set(name, "nvidia.gpu.nvlink.crc.data.errors") where name == "DCGM_FI_DEV_NVLINK_CRC_DATA_ERROR_COUNT_TOTAL"
-          - set(unit, "{errors}") where name == "DCGM_FI_DEV_NVLINK_REPLAY_ERROR_COUNT_TOTAL"
-          - set(name, "nvidia.gpu.nvlink.replay.errors") where name == "DCGM_FI_DEV_NVLINK_REPLAY_ERROR_COUNT_TOTAL"
-          - set(unit, "{errors}") where name == "DCGM_FI_DEV_NVLINK_RECOVERY_ERROR_COUNT_TOTAL"
-          - set(name, "nvidia.gpu.nvlink.recovery.errors") where name == "DCGM_FI_DEV_NVLINK_RECOVERY_ERROR_COUNT_TOTAL"
-          - scale_metric(1000000.0, "By/s") where name == "DCGM_FI_DEV_NVLINK_BANDWIDTH_L0"
-          - set(name, "nvidia.gpu.nvlink.bandwidth.link0") where name == "DCGM_FI_DEV_NVLINK_BANDWIDTH_L0"
+          - set(unit, "{errors}") where IsMatch(name, "^(DCGM_FI_DEV_NVLINK_CRC_FLIT_ERROR_COUNT_TOTAL|DCGM_FI_DEV_NVLINK_CRC_FLIT_ERROR_TOTAL)$")
+          - set(name, "nvidia.gpu.nvlink.crc.flit.errors") where IsMatch(name, "^(DCGM_FI_DEV_NVLINK_CRC_FLIT_ERROR_COUNT_TOTAL|DCGM_FI_DEV_NVLINK_CRC_FLIT_ERROR_TOTAL)$")
+          - set(unit, "{errors}") where IsMatch(name, "^(DCGM_FI_DEV_NVLINK_CRC_DATA_ERROR_COUNT_TOTAL|DCGM_FI_DEV_NVLINK_CRC_DATA_ERROR_TOTAL)$")
+          - set(name, "nvidia.gpu.nvlink.crc.data.errors") where IsMatch(name, "^(DCGM_FI_DEV_NVLINK_CRC_DATA_ERROR_COUNT_TOTAL|DCGM_FI_DEV_NVLINK_CRC_DATA_ERROR_TOTAL)$")
+          - set(unit, "{errors}") where IsMatch(name, "^(DCGM_FI_DEV_NVLINK_REPLAY_ERROR_COUNT_TOTAL|DCGM_FI_DEV_NVLINK_REPLAY_ERROR_TOTAL)$")
+          - set(name, "nvidia.gpu.nvlink.replay.errors") where IsMatch(name, "^(DCGM_FI_DEV_NVLINK_REPLAY_ERROR_COUNT_TOTAL|DCGM_FI_DEV_NVLINK_REPLAY_ERROR_TOTAL)$")
+          - set(unit, "{errors}") where IsMatch(name, "^(DCGM_FI_DEV_NVLINK_RECOVERY_ERROR_COUNT_TOTAL|DCGM_FI_DEV_NVLINK_RECOVERY_ERROR_TOTAL)$")
+          - set(name, "nvidia.gpu.nvlink.recovery.errors") where IsMatch(name, "^(DCGM_FI_DEV_NVLINK_RECOVERY_ERROR_COUNT_TOTAL|DCGM_FI_DEV_NVLINK_RECOVERY_ERROR_TOTAL)$")
+          - scale_metric(1000000.0, "By/s") where IsMatch(name, "^(DCGM_FI_DEV_NVLINK_BANDWIDTH_L0|DCGM_FI_DEV_NVLINK_THROUGHPUT_L0)$")
+          - set(name, "nvidia.gpu.nvlink.bandwidth.link0") where IsMatch(name, "^(DCGM_FI_DEV_NVLINK_BANDWIDTH_L0|DCGM_FI_DEV_NVLINK_THROUGHPUT_L0)$")
+          - set(unit, "By/s") where name == "DCGM_FI_DEV_NVLINK_THROUGHPUT_L0_BYTES_PER_SECOND"
+          - set(name, "nvidia.gpu.nvlink.bandwidth.link0") where name == "DCGM_FI_DEV_NVLINK_THROUGHPUT_L0_BYTES_PER_SECOND"
           - scale_metric(1000000.0, "By/s") where IsMatch(name, "^(DCGM_FI_DEV_NVLINK_BANDWIDTH_TOTAL|DCGM_FI_DEV_NVLINK_THROUGHPUT_TOTAL)$")
           - set(name, "nvidia.gpu.nvlink.bandwidth") where IsMatch(name, "^(DCGM_FI_DEV_NVLINK_BANDWIDTH_TOTAL|DCGM_FI_DEV_NVLINK_THROUGHPUT_TOTAL)$")
+          - set(unit, "By/s") where name == "DCGM_FI_DEV_NVLINK_THROUGHPUT_BYTES_PER_SECOND"
+          - set(name, "nvidia.gpu.nvlink.bandwidth") where name == "DCGM_FI_DEV_NVLINK_THROUGHPUT_BYTES_PER_SECOND"
           - set(unit, "{errors}") where name == "DCGM_FI_DEV_NVLINK_CRC_ERROR_TOTAL"
           - set(name, "nvidia.gpu.nvlink.data_link.crc.errors") where name == "DCGM_FI_DEV_NVLINK_CRC_ERROR_TOTAL"
           - set(unit, "{errors}") where name == "DCGM_FI_DEV_NVLINK_RECOVERY_TOTAL"
@@ -215,28 +277,28 @@ processors:
           - set(name, "nvidia.gpu.nvlink.recovery.events") where name == "DCGM_FI_DEV_NVLINK_RECOVERY_EVENT_TOTAL"
           - set(unit, "1") where IsMatch(name, "^(DCGM_FI_PROF_GR_ENGINE_ACTIVE|DCGM_FI_PROF_GR_ENGINE_UTIL_RATIO)$")
           - set(name, "nvidia.gpu.graphics_engine.active") where IsMatch(name, "^(DCGM_FI_PROF_GR_ENGINE_ACTIVE|DCGM_FI_PROF_GR_ENGINE_UTIL_RATIO)$")
-          - set(unit, "1") where name == "DCGM_FI_PROF_SM_ACTIVE"
-          - set(name, "nvidia.gpu.sm.warp_active") where name == "DCGM_FI_PROF_SM_ACTIVE"
-          - set(unit, "1") where name == "DCGM_FI_PROF_SM_OCCUPANCY"
-          - set(name, "nvidia.gpu.sm.occupancy") where name == "DCGM_FI_PROF_SM_OCCUPANCY"
+          - set(unit, "1") where IsMatch(name, "^(DCGM_FI_PROF_SM_ACTIVE|DCGM_FI_PROF_SM_UTIL_RATIO)$")
+          - set(name, "nvidia.gpu.sm.warp_active") where IsMatch(name, "^(DCGM_FI_PROF_SM_ACTIVE|DCGM_FI_PROF_SM_UTIL_RATIO)$")
+          - set(unit, "1") where IsMatch(name, "^(DCGM_FI_PROF_SM_OCCUPANCY|DCGM_FI_PROF_SM_OCCUPANCY_RATIO)$")
+          - set(name, "nvidia.gpu.sm.occupancy") where IsMatch(name, "^(DCGM_FI_PROF_SM_OCCUPANCY|DCGM_FI_PROF_SM_OCCUPANCY_RATIO)$")
           - set(unit, "1") where IsMatch(name, "^(DCGM_FI_PROF_PIPE_TENSOR_ACTIVE|DCGM_FI_PROF_TENSOR_UTIL_RATIO)$")
           - set(name, "nvidia.gpu.tensor.active") where IsMatch(name, "^(DCGM_FI_PROF_PIPE_TENSOR_ACTIVE|DCGM_FI_PROF_TENSOR_UTIL_RATIO)$")
-          - set(unit, "1") where name == "DCGM_FI_PROF_DRAM_ACTIVE"
-          - set(name, "nvidia.gpu.dram.active") where name == "DCGM_FI_PROF_DRAM_ACTIVE"
-          - set(unit, "1") where name == "DCGM_FI_PROF_PIPE_FP64_ACTIVE"
-          - set(name, "nvidia.gpu.pipe.fp64.active") where name == "DCGM_FI_PROF_PIPE_FP64_ACTIVE"
-          - set(unit, "1") where name == "DCGM_FI_PROF_PIPE_FP32_ACTIVE"
-          - set(name, "nvidia.gpu.pipe.fp32.active") where name == "DCGM_FI_PROF_PIPE_FP32_ACTIVE"
-          - set(unit, "1") where name == "DCGM_FI_PROF_PIPE_FP16_ACTIVE"
-          - set(name, "nvidia.gpu.pipe.fp16.active") where name == "DCGM_FI_PROF_PIPE_FP16_ACTIVE"
-          - set(unit, "By/s") where name == "DCGM_FI_PROF_PCIE_TX_BYTES"
-          - set(name, "nvidia.gpu.pcie.io.transmit") where name == "DCGM_FI_PROF_PCIE_TX_BYTES"
-          - set(unit, "By/s") where name == "DCGM_FI_PROF_PCIE_RX_BYTES"
-          - set(name, "nvidia.gpu.pcie.io.receive") where name == "DCGM_FI_PROF_PCIE_RX_BYTES"
-          - set(unit, "By/s") where name == "DCGM_FI_PROF_NVLINK_TX_BYTES"
-          - set(name, "nvidia.gpu.nvlink.io.transmit") where name == "DCGM_FI_PROF_NVLINK_TX_BYTES"
-          - set(unit, "By/s") where name == "DCGM_FI_PROF_NVLINK_RX_BYTES"
-          - set(name, "nvidia.gpu.nvlink.io.receive") where name == "DCGM_FI_PROF_NVLINK_RX_BYTES"
+          - set(unit, "1") where IsMatch(name, "^(DCGM_FI_PROF_DRAM_ACTIVE|DCGM_FI_PROF_DRAM_UTIL_RATIO)$")
+          - set(name, "nvidia.gpu.dram.active") where IsMatch(name, "^(DCGM_FI_PROF_DRAM_ACTIVE|DCGM_FI_PROF_DRAM_UTIL_RATIO)$")
+          - set(unit, "1") where IsMatch(name, "^(DCGM_FI_PROF_PIPE_FP64_ACTIVE|DCGM_FI_PROF_FP64_UTIL_RATIO)$")
+          - set(name, "nvidia.gpu.pipe.fp64.active") where IsMatch(name, "^(DCGM_FI_PROF_PIPE_FP64_ACTIVE|DCGM_FI_PROF_FP64_UTIL_RATIO)$")
+          - set(unit, "1") where IsMatch(name, "^(DCGM_FI_PROF_PIPE_FP32_ACTIVE|DCGM_FI_PROF_FP32_UTIL_RATIO)$")
+          - set(name, "nvidia.gpu.pipe.fp32.active") where IsMatch(name, "^(DCGM_FI_PROF_PIPE_FP32_ACTIVE|DCGM_FI_PROF_FP32_UTIL_RATIO)$")
+          - set(unit, "1") where IsMatch(name, "^(DCGM_FI_PROF_PIPE_FP16_ACTIVE|DCGM_FI_PROF_FP16_UTIL_RATIO)$")
+          - set(name, "nvidia.gpu.pipe.fp16.active") where IsMatch(name, "^(DCGM_FI_PROF_PIPE_FP16_ACTIVE|DCGM_FI_PROF_FP16_UTIL_RATIO)$")
+          - set(unit, "By/s") where IsMatch(name, "^(DCGM_FI_PROF_PCIE_TX_BYTES|DCGM_FI_PROF_PCIE_TX_BYTES_PER_SECOND)$")
+          - set(name, "nvidia.gpu.pcie.io.transmit") where IsMatch(name, "^(DCGM_FI_PROF_PCIE_TX_BYTES|DCGM_FI_PROF_PCIE_TX_BYTES_PER_SECOND)$")
+          - set(unit, "By/s") where IsMatch(name, "^(DCGM_FI_PROF_PCIE_RX_BYTES|DCGM_FI_PROF_PCIE_RX_BYTES_PER_SECOND)$")
+          - set(name, "nvidia.gpu.pcie.io.receive") where IsMatch(name, "^(DCGM_FI_PROF_PCIE_RX_BYTES|DCGM_FI_PROF_PCIE_RX_BYTES_PER_SECOND)$")
+          - set(unit, "By/s") where IsMatch(name, "^(DCGM_FI_PROF_NVLINK_TX_BYTES|DCGM_FI_PROF_NVLINK_TX_BYTES_PER_SECOND)$")
+          - set(name, "nvidia.gpu.nvlink.io.transmit") where IsMatch(name, "^(DCGM_FI_PROF_NVLINK_TX_BYTES|DCGM_FI_PROF_NVLINK_TX_BYTES_PER_SECOND)$")
+          - set(unit, "By/s") where IsMatch(name, "^(DCGM_FI_PROF_NVLINK_RX_BYTES|DCGM_FI_PROF_NVLINK_RX_BYTES_PER_SECOND)$")
+          - set(name, "nvidia.gpu.nvlink.io.receive") where IsMatch(name, "^(DCGM_FI_PROF_NVLINK_RX_BYTES|DCGM_FI_PROF_NVLINK_RX_BYTES_PER_SECOND)$")
           - set(unit, "By") where name == "DCGM_FI_PROF_PCIE_TX_BYTES_TOTAL"
           - set(name, "nvidia.gpu.pcie.io.transmit.bytes") where name == "DCGM_FI_PROF_PCIE_TX_BYTES_TOTAL"
           - set(unit, "By") where name == "DCGM_FI_PROF_PCIE_RX_BYTES_TOTAL"

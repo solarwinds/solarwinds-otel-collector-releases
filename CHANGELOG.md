@@ -1,6 +1,7 @@
 # Changelog
 
 ## vNext
+- Updates the [NVIDIA GPU (DCGM) integration example](./examples/integrations/nvidia_dcgm/config.yaml) to support the field and label names that NVIDIA DCGM Exporter `4.9.0` and `4.10.0` use by default (for example `DCGM_FI_DEV_GPU_UTIL_RATIO`, `DCGM_FI_DEV_FB_USED_BYTES`, `DCGM_FI_DEV_SM_CLOCK_HERTZ`, `DCGM_FI_PROF_PCIE_TX_BYTES_PER_SECOND`, `DCGM_FI_SYSTEM_DRIVER_VERSION`). They are converted to the same `nvidia.gpu.*` metrics, units and attributes as the legacy names.
 
 ## v0.165.3
 - Consumes public solarwinds-otel-collector-contrib v0.165.3 dependencies - [full changelog](https://github.com/solarwinds/solarwinds-otel-collector-contrib/blob/main/CHANGELOG.md#v01653)
